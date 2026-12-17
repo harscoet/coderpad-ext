@@ -1,10 +1,9 @@
-.cpx-wrap { position: relative; }
 .cpx-btn {
-  position: absolute; top: 6px; right: 6px; z-index: 2147483000;
-  padding: 2px 8px; font: 12px/1.6 system-ui, sans-serif;
+  position: fixed; z-index: 2147483647;
+  display: none; padding: 2px 8px; font: 12px/1.6 system-ui, sans-serif;
   color: #fff; background: #3b82f6; border: 0; border-radius: 4px;
-  cursor: pointer; opacity: 0; transition: opacity .15s;
+  cursor: pointer; opacity: .9;
 }
-.cpx-wrap:hover > .cpx-btn { opacity: .9; }
-.cpx-btn:hover { opacity: 1 !important; }
+.cpx-btn.cpx-show { display: block; }
+.cpx-btn:hover { opacity: 1; }
 .cpx-btn.cpx-ok { background: #16a34a; }

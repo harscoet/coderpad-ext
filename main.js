@@ -40,7 +40,7 @@ function findEditor(el) {
 window.addEventListener('cpx-get-editor', (e) => {
   let text = null;
   try {
-    const el = document.querySelector(`[data-cpx-idx="${e.detail}"]`);
+    const el = document.querySelector(`[data-cpx-idx="${CSS.escape(String(e.detail))}"]`);
     const ed = el && findEditor(el);
     text = ed?.getModel?.()?.getValue?.() ?? null;
   } catch {}
