@@ -1,8 +1,9 @@
 .cpx-btn {
   position: fixed; z-index: 2147483647;
-  display: none; padding: 2px 8px; font: 12px/1.6 system-ui, sans-serif;
+  display: none; padding: 4px; line-height: 0;
   color: #fff; background: #3b82f6; border: 0; border-radius: 4px;
   cursor: pointer; opacity: .9;
+  pointer-events: auto;
 }
 .cpx-btn.cpx-show { display: block; }
 .cpx-btn:hover { opacity: 1; }

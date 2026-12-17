@@ -3,7 +3,11 @@
 const btn = document.createElement('button');
 btn.className = 'cpx-btn';
 btn.type = 'button';
-btn.textContent = 'Copier';
+btn.title = 'Copy';
+btn.setAttribute('aria-label', 'Copy');
+const ICON_COPY = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+const ICON_OK = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+btn.innerHTML = ICON_COPY;
 // Keep events away from the editor and don't steal its focus
 ['mousedown', 'mouseup', 'pointerdown', 'pointerup'].forEach((t) =>
   btn.addEventListener(t, (e) => { e.stopPropagation(); if (t === 'mousedown') e.preventDefault(); })
@@ -23,7 +27,7 @@ function place() {
   if (r.width === 0 || r.height === 0) return hide();
   if (!btn.isConnected) document.body.appendChild(btn);
   btn.style.top = Math.max(r.top, 0) + 6 + 'px';
-  btn.style.right = Math.max(window.innerWidth - r.right, 0) + 6 + 'px';
+  btn.style.right = Math.max(window.innerWidth - r.right, 0) + 24 + 'px';
   btn.classList.add('cpx-show');
 }
 
@@ -33,7 +37,7 @@ function hide() {
 }
 
 document.addEventListener('mouseover', (e) => {
-  if (e.target === btn) return;
+  if (btn.contains(e.target)) return; // target may be the inner <svg>/<path>
   const ed = topEditor(e.target);
   if (ed) { current = ed; place(); } else if (current) hide();
 }, true);
@@ -62,9 +66,9 @@ async function copy(text) {
     document.execCommand('copy');
     ta.remove();
   }
-  btn.textContent = 'Copié ✓';
+  btn.innerHTML = ICON_OK;
   btn.classList.add('cpx-ok');
-  setTimeout(() => { btn.textContent = 'Copier'; btn.classList.remove('cpx-ok'); }, 1200);
+  setTimeout(() => { btn.innerHTML = ICON_COPY; btn.classList.remove('cpx-ok'); }, 1200);
 }
 
 btn.addEventListener('click', async (e) => {
