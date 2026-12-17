@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Copy Code Blocks",
+  "version": "1.0.0",
+  "description": "Adds a one-click Copy button to Monaco editors on any site, copying the full content without selecting or focusing.",
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "style.css"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "main.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}
